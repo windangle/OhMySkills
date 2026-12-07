@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{主题名称}} · 主题知识卡</title>
+<style>
+:root{
+  --ink:#1f242d; --ink-2:#4a5262; --ink-3:#7b8494;
+  --paper:#f4f2ed; --card:#ffffff; --line:#e2ddd3;
+  --navy:#23344d; --navy-soft:#eef2f8;
+  --rust:#b4551f; --rust-soft:#fdf1e8;
+  --green:#2b664a; --green-soft:#eaf4ee;
+  --amber:#8a6410; --amber-soft:#fdf6e3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:14.5px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 26px 56px}
+header.hero{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--navy);
+  border-radius:12px;padding:22px 24px;margin-bottom:20px;
+  box-shadow:0 2px 6px rgba(20,25,35,.05)}
+.kicker{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.kicker .cat{font-size:12px;font-weight:600;letter-spacing:1px;color:var(--navy);background:var(--navy-soft);padding:3px 10px;border-radius:20px}
+.kicker .ver{font-size:12px;color:var(--ink-3)}
+h1{font-size:24px;margin:4px 0 12px;letter-spacing:.3px}
+.essence{background:var(--navy-soft);border-left:4px solid var(--navy);padding:11px 15px;border-radius:0 8px 8px 0;margin:10px 0}
+.essence b{color:var(--navy)}
+.bounds{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
+.bound{background:#faf9f6;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:13px}
+.bound b{color:var(--rust);display:block;font-size:12px;margin-bottom:2px}
+h2{font-size:17px;margin:26px 0 10px;padding-left:10px;border-left:4px solid var(--navy);display:flex;align-items:center;justify-content:space-between}
+h2 span.sub{font-size:12px;color:var(--ink-3);font-weight:400}
+h3{font-size:14.5px;margin:14px 0 6px;color:var(--navy)}
+p{margin:6px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:10px 0;
+  box-shadow:0 1px 2px rgba(30,30,30,.04)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.flow-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#faf9f6;border:1px solid var(--line);
+  border-radius:8px;padding:11px 14px;margin:10px 0;font-size:13.5px}
+.flow-step{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--navy);
+  padding:5px 10px;border-radius:6px;font-weight:500}
+.flow-arr{color:var(--ink-3)}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13.5px;background:var(--card)}
+th{background:var(--navy);color:#fff;text-align:left;font-weight:600;padding:8px 10px;border:1px solid var(--navy)}
+td{padding:8px 10px;border:1px solid var(--line);vertical-align:top}
+td.term{font-weight:600;color:var(--navy);width:150px;background:#faf9f6}
+.lvl{display:inline-block;font-size:11px;padding:0 6px;border-radius:4px;background:#eef0f4;color:var(--ink-2);margin-left:4px}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:4px;margin-right:5px}
+.tag.src{background:var(--green-soft);color:var(--green)}
+.tag.comm{background:var(--navy-soft);color:var(--navy)}
+.tag.warn{background:var(--amber-soft);color:var(--amber)}
+.chk-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.chk{background:#faf9f6;border:1px solid var(--line);border-radius:7px;padding:8px 12px;font-size:13px}
+details.qa{border:1px solid var(--line);border-radius:8px;padding:8px 14px;margin:6px 0;background:#faf9f6}
+details.qa summary{cursor:pointer;font-weight:500;color:var(--navy)}
+details.qa p{margin:6px 0 2px;color:var(--ink-2);font-size:13.5px}
+/* 页脚学习轨迹：故意弱化，不喧宾夺主 */
+details.footprint{margin-top:34px;border-top:1px dashed var(--line);padding-top:14px;color:var(--ink-3);font-size:12.5px}
+details.footprint summary{cursor:pointer;color:var(--ink-3);font-weight:500}
+details.footprint table{font-size:12px;margin-top:8px}
+details.footprint th{background:#eef0f4;color:var(--ink-2);border-color:var(--line)}
+@media print{
+  body{background:#fff} .card,header.hero{box-shadow:none;break-inside:avoid}
+  .wrap{max-width:none;padding:0} details.qa[open] summary{margin-bottom:4px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 顶部：纯知识卡报头 -->
+<header class="hero">
+  <div class="kicker">
+    <span class="cat">主题知识卡 · {{所属领域 / 标签}}</span>
+    <span class="ver">版本 v{{n}} · 资料核实至 {{YYYY-MM-DD}} · 覆盖 {{第 1 级–第 x 级}}</span>
+  </div>
+  <h1>{{主题名称}}</h1>
+  <div class="essence">
+    <b>一句话本质：</b>{{用一句 12 岁能懂的大白话，说清这个主题到底是什么、解决什么根本矛盾}}
+  </div>
+  <div class="bounds">
+    <div class="bound"><b>硬边界 1</b>{{不可违背的物理/架构约束，附来源级别}}</div>
+    <div class="bound"><b>硬边界 2</b>{{关键量级或容量/成本上限}}</div>
+    <div class="bound"><b>硬边界 3</b>{{合规或适用范围边界}}</div>
+  </div>
+</header>
+
+<!-- 1. 全局心智模型与系统流转 -->
+<h2>1. 全局心智模型与系统流转 <span class="sub">先立骨架，再填细节</span></h2>
+<div class="card">
+  <p><b>核心比喻：</b>{{一句话比喻}}　<span class="tag warn">比喻失效边界：{{在哪一点上不能套这个比喻}}</span></p>
+  <div class="flow-bar">
+    <span class="flow-step">① {{输入/模型外准备}}</span><span class="flow-arr">→</span>
+    <span class="flow-step">② {{编码/转换}}</span><span class="flow-arr">→</span>
+    <span class="flow-step">③ {{核心计算/主干流转}}</span><span class="flow-arr">→</span>
+    <span class="flow-step">④ {{解码/还原输出}}</span>
+  </div>
+  <table>
+    <tr><th style="width:140px">阶段 / 层级</th><th style="width:170px">核心组件</th><th>作用与机制</th><th style="width:210px">关键分界（内外/前后）</th></tr>
+    <tr><td class="term">{{阶段 1}}</td><td>{{组件名}}</td><td>{{一句话作用}}</td><td>{{边界说明}} <span class="lvl">第 1 级</span></td></tr>
+    <tr><td class="term">{{阶段 2}}</td><td>{{组件名}}</td><td>{{一句话作用}}</td><td>{{边界说明}} <span class="lvl">第 2 级</span></td></tr>
+  </table>
+</div>
+
+<!-- 2. 核心概念与机制词典 -->
+<h2>2. 核心概念与机制词典 <span class="sub">随学随融，不按课次堆砌</span></h2>
+<table>
+  <tr><th>概念 / 术语</th><th style="width:24%">大白话解释</th><th>底层机制与为什么决定成败</th><th style="width:24%">最容易误以为（反常识）</th></tr>
+  <tr><td class="term">{{概念 1}} <span class="lvl">第 1 级</span></td><td>{{一句话}}</td><td>{{机制 + 关键量级}}</td><td>{{常见误解}}</td></tr>
+  <tr><td class="term">{{概念 2}} <span class="lvl">第 1 级</span></td><td>{{一句话}}</td><td>{{机制 + 关键量级}}</td><td>{{常见误解}}</td></tr>
+  <tr><td class="term">{{概念 3}} <span class="lvl">第 2 级</span></td><td>{{一句话}}</td><td>{{机制 + 关键量级}}</td><td>{{常见误解}}</td></tr>
+</table>
+
+<!-- 3. 关键规律、权衡与黄金基线 -->
+<h2>3. 关键规律、权衡取舍与基线 <span class="sub">做方案与调参的判断依据</span></h2>
+<div class="grid2">
+  <div class="card">
+    <h3>3.1 核心规律（不可逆因果）</h3>
+    <p><b>① {{规律 1}}：</b>{{内容}} <span class="lvl">第 2 级</span></p>
+    <p><b>② {{规律 2}}：</b>{{内容}} <span class="lvl">第 3 级</span></p>
+    <p><b>③ {{规律 3}}：</b>{{内容}} <span class="lvl">第 3 级</span></p>
+  </div>
+  <div class="card">
+    <h3>3.2 黄金基线 / 判断基准</h3>
+    <p><b>推荐默认组合：</b>{{…}}</p>
+    <p><b>禁止触碰红线：</b>{{…}}</p>
+    <p><b>分水岭提醒：</b>{{从哪一步开始不能靠调参、必须靠资产/规范}}</p>
+  </div>
+</div>
+<table>
+  <tr><th style="width:160px">方案 / 档位</th><th>适用前提</th><th>收益（得到什么）</th><th>代价 / 风险（付出什么）</th><th style="width:160px">结论建议</th></tr>
+  <tr><td class="term">{{方案 A}}</td><td>{{条件}}</td><td>{{收益}}</td><td>{{代价}}</td><td>{{何时选}}</td></tr>
+  <tr><td class="term">{{方案 B}}</td><td>{{条件}}</td><td>{{收益}}</td><td>{{代价}}</td><td>{{何时选}}</td></tr>
+</table>
+
+<!-- 4. 常见误区与排障速查 -->
+<h2>4. 常见误区与排障速查 <span class="sub">现象在下游，根因往往在上游</span></h2>
+<table>
+  <tr><th style="width:28%">误区说法 / 故障现象</th><th>真实根因</th><th>一句话纠正 / 最小排查动作</th></tr>
+  <tr><td class="term">「{{误区说法 1}}」</td><td>{{为什么错}}</td><td>{{正确口径}} <span class="lvl">第 1 级</span></td></tr>
+  <tr><td class="term">现象：{{异常或报错}}</td><td>{{上游根因}}</td><td>{{先查什么、再改什么}} <span class="lvl">第 2 级</span></td></tr>
+</table>
+
+<!-- 5. 决策 / 上场前 Checklist -->
+<h2>5. 决策与上场前 Checklist <span class="sub">开干或评审前 60 秒核对</span></h2>
+<div class="chk-list">
+  <div class="chk">☐ <b>前提核对：</b>{{第 1 件事}}</div>
+  <div class="chk">☐ <b>边界核对：</b>{{第 2 件事}}</div>
+  <div class="chk">☐ <b>权衡核对：</b>{{第 3 件事}}</div>
+  <div class="chk">☐ <b>合规与成本：</b>{{第 4 件事}}</div>
+</div>
+
+<!-- 6. 快问快答（点击展开答案） -->
+<h2>6. 快问快答（自测抽检） <span class="sub">先想答案，再点开核对</span></h2>
+<details class="qa"><summary>Q1：{{问题 1}} <span class="lvl">第 1 级</span></summary><p>答：{{一句话标准答案}}</p></details>
+<details class="qa"><summary>Q2：{{问题 2}} <span class="lvl">第 1 级</span></summary><p>答：{{一句话标准答案}}</p></details>
+<details class="qa"><summary>Q3：{{问题 3}} <span class="lvl">第 2 级</span></summary><p>答：{{一句话标准答案}}</p></details>
+<details class="qa"><summary>Q4：{{问题 4}} <span class="lvl">第 2 级</span></summary><p>答：{{一句话标准答案}}</p></details>
+<details class="qa"><summary>Q5：{{问题 5}} <span class="lvl">第 3 级</span></summary><p>答：{{一句话标准答案}}</p></details>
+
+<!-- 7. 待核实与可靠来源 -->
+<h2>7. 待核实与可靠来源 <span class="sub">事实分级，防幻觉</span></h2>
+<table>
+  <tr><th style="width:140px">来源级别</th><th>内容与核实日期</th></tr>
+  <tr><td><span class="tag src">官方一手</span></td><td>{{官方文档 / 论文 / 许可原文 + 日期}}</td></tr>
+  <tr><td><span class="tag comm">社区实测</span></td><td>{{第三方实测，注明硬件/环境/样本，不作官方承诺}}</td></tr>
+  <tr><td><span class="tag comm">个人验证</span></td><td>{{本机实测或推演结论；理解掌握型填「理解掌握型，未要求上机产出」}}</td></tr>
+  <tr><td><span class="tag warn">需核实</span></td><td>{{尚未证实或随版本变动的条目，引用前必须复核}}</td></tr>
+</table>
+
+<!-- 页脚附注：学习轨迹（默认折叠或弱化展示，不抢知识卡主体） -->
+<details class="footprint">
+  <summary>附注 · 学习轨迹与版本记录（顺带记录：当前已融入 {{第 1 级–第 x 级}}，点击展开）</summary>
+  <table>
+    <tr><th style="width:150px">项</th><th>记录</th></tr>
+    <tr><td>学习目的与模式</td><td>{{理解掌握型 / 动手实操型}} · {{自学 / AI 授课 / 混合}}</td></tr>
+    <tr><td>级别覆盖状态</td><td>第 1 级 ✅ · 第 2 级 ✅ · 第 3 级 🔄（进行中，未验收内容暂不写入上方正文）· 第 4 级 ☐ · 第 5 级 ☐</td></tr>
+    <tr><td>练习与成果（可选）</td><td>{{理解原理型默认不要求具体成果；动手实操型记录成果名称、位置与检查结果}}</td></tr>
+    <tr><td>版本记录</td><td>v1 ({{日期}}) 建立 第 1 级 概念与全局流转 → v2 ({{日期}}) 融入 第 2 级 内部机制与误区速查</td></tr>
+  </table>
+</details>
+
+</div>
+</body>
+</html>
