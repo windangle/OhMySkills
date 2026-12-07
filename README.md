@@ -23,7 +23,7 @@
 
 ## 结构化学习教练 / Structured Learning Coach
 
-- 仓库目录：[`learning-coach-virgilzhang/`](./learning-coach-virgilzhang/)
+- 仓库目录：[`learning-coach/`](./learning-coach/)
 - SkillHub 页面：<https://skillhub.cn/skills/user_5ee3f67c/learning-coach-virgilzhang>
 - 当前版本：v2.3.3
 
